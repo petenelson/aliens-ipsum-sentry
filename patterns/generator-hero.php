@@ -15,7 +15,7 @@
 		<p class="ai-kicker"><?php esc_html_e( 'Filler text generator', 'aliens-ipsum-sentry' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:heading {"level":1,"className":"ai-hero__title"} -->
-		<h1 class="wp-block-heading ai-hero__title"><?php echo wp_kses_post( __( 'Lorem ipsum,<br>Colonial Marine style.', 'aliens-ipsum-sentry' ) ); ?></h1>
+		<h1 class="wp-block-heading ai-hero__title"><?php echo wp_kses_post( __( 'Lorem ipsum,<br>Colonial Marines style.', 'aliens-ipsum-sentry' ) ); ?></h1>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph {"className":"ai-hero__lede"} -->
 		<p class="ai-hero__lede"><?php esc_html_e( 'Placeholder copy drawn from the finest dialogue ever recorded on LV&#8209;426. Pick how many paragraphs you need, then let it rip.', 'aliens-ipsum-sentry' ); ?></p>
