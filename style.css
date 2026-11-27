@@ -1,0 +1,16 @@
+/*
+Theme Name: Aliens Ipsum
+Theme URI: https://aliensipsum.com/
+Author: Pete Nelson
+Description: A block theme for Aliens Ipsum, inspired by 1986 Colonial Marine hardware: phosphor CRT terminals, motion trackers, hazard striping and cold blue light. Restyles the Any Ipsum generator form and output as a console and monitor.
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: aliens-ipsum
+Tags: dark, block-patterns, full-site-editing, one-column, custom-logo
+*/
+
+/* Theme styles live in assets/css/theme.css (enqueued in functions.php). */

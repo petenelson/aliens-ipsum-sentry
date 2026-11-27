@@ -1,0 +1,31 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ai-main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group ai-main">
+	<!-- wp:post-date {"className":"ai-log-stamp"} /-->
+	<!-- wp:post-title {"level":1,"className":"ai-page-title"} /-->
+	<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"ai-featured"} /-->
+	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+	<!-- wp:group {"className":"ai-post-nav","layout":{"type":"flex","justifyContent":"space-between"}} -->
+	<div class="wp-block-group ai-post-nav">
+		<!-- wp:post-navigation-link {"type":"previous","label":"Previous log"} /-->
+		<!-- wp:post-navigation-link {"label":"Next log"} /-->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:comments {"className":"ai-comments"} -->
+	<div class="wp-block-comments ai-comments">
+		<!-- wp:comments-title /-->
+		<!-- wp:comment-template -->
+			<!-- wp:comment-author-name /-->
+			<!-- wp:comment-date /-->
+			<!-- wp:comment-content /-->
+			<!-- wp:comment-reply-link /-->
+		<!-- /wp:comment-template -->
+		<!-- wp:comments-pagination /-->
+		<!-- wp:post-comments-form /-->
+	</div>
+	<!-- /wp:comments -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

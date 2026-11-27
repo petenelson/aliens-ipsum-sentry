@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ai-main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group ai-main">
+	<!-- wp:query-title {"type":"archive","className":"ai-page-title"} /-->
+	<!-- wp:query-title {"type":"search","className":"ai-page-title"} /-->
+	<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template {"className":"ai-log-list"} -->
+			<!-- wp:group {"className":"ai-log-entry","layout":{"type":"default"}} -->
+			<div class="wp-block-group ai-log-entry">
+				<!-- wp:post-date {"className":"ai-log-stamp"} /-->
+				<!-- wp:post-title {"isLink":true,"level":2} /-->
+				<!-- wp:post-excerpt {"moreText":"Read log"} /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph {"className":"ai-empty"} -->
+			<p class="ai-empty">They mostly come at night. Mostly. Nothing here right now, though.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
