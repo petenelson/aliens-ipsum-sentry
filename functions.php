@@ -248,3 +248,38 @@ function output_chrome( $output, $paragraphs ) {
 	return ob_get_clean();
 }
 add_filter( 'anyipsum-form-output', __NAMESPACE__ . '\output_chrome', 10, 2 );
+
+/**
+ * Capitalizes the word after a start-with phrase that ends a sentence.
+ *
+ * The plugin lowercases the first generated word before prepending the
+ * start-with text, which suits "Lorem ipsum dolor amet ..." but not a phrase
+ * that ends in . ! or ?, where the next word starts a new sentence.
+ *
+ * @param array $paragraphs Generated paragraphs.
+ * @return array
+ */
+function capitalize_after_opener( $paragraphs ) {
+	if ( ! is_array( $paragraphs ) || empty( $paragraphs[0] ) || ! is_string( $paragraphs[0] ) ) {
+		return $paragraphs;
+	}
+
+	$opener = trim( (string) apply_filters( 'anyipsum-setting-get', '', 'anyipsum-settings-general', 'start-with' ) );
+
+	if ( '' === $opener || ! preg_match( '/[.!?]["\'\x{2019}\x{201D})]*$/u', $opener ) ) {
+		return $paragraphs;
+	}
+
+	$pattern = '/^(' . preg_quote( $opener, '/' ) . '\s+)(\p{Ll})/u';
+
+	$paragraphs[0] = preg_replace_callback(
+		$pattern,
+		function ( $m ) {
+			return $m[1] . mb_strtoupper( $m[2] );
+		},
+		$paragraphs[0]
+	);
+
+	return $paragraphs;
+}
+add_filter( 'anyipsum-generated-filler', __NAMESPACE__ . '\capitalize_after_opener' );
