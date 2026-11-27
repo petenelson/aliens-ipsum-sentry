@@ -283,3 +283,84 @@ function capitalize_after_opener( $paragraphs ) {
 	return $paragraphs;
 }
 add_filter( 'anyipsum-generated-filler', __NAMESPACE__ . '\capitalize_after_opener' );
+
+/**
+ * Default social sharing image shipped with the theme.
+ *
+ * @return array{url: string, width: int, height: int, type: string, alt: string}
+ */
+function share_image() {
+	return array(
+		'url'    => get_template_directory_uri() . '/assets/images/og-image.jpg',
+		'width'  => 1200,
+		'height' => 630,
+		'type'   => 'image/jpeg',
+		'alt'    => __( 'Aliens Ipsum: Lorem ipsum, Colonial Marines style.', 'aliens-ipsum-sentry' ),
+	);
+}
+
+/**
+ * Gives Yoast the theme's share image as a last resort.
+ *
+ * Runs after Yoast has collected the page's own image (featured image or the
+ * per-page social image), and only adds ours when there is none and no
+ * site-wide default image is set in Yoast's settings.
+ *
+ * @param object $container Yoast\WP\SEO\Values\Open_Graph\Images.
+ * @return void
+ */
+function yoast_share_image( $container ) {
+	if ( ! is_object( $container ) || ! method_exists( $container, 'has_images' ) || $container->has_images() ) {
+		return;
+	}
+
+	if ( function_exists( 'YoastSEO' ) ) {
+		$options = YoastSEO()->helpers->options;
+		if ( $options->get( 'og_default_image_id', '' ) || $options->get( 'og_default_image', '' ) ) {
+			return;
+		}
+	}
+
+	$container->add_image( share_image() );
+}
+add_action( 'wpseo_add_opengraph_additional_images', __NAMESPACE__ . '\yoast_share_image' );
+
+/**
+ * Basic share image tags when Yoast is not active.
+ *
+ * @return void
+ */
+function fallback_share_tags() {
+	if ( defined( 'WPSEO_VERSION' ) ) {
+		return;
+	}
+
+	$image = share_image();
+
+	printf( '<meta property="og:image" content="%s" />' . "\n", esc_url( $image['url'] ) );
+	printf( '<meta property="og:image:width" content="%d" />' . "\n", (int) $image['width'] );
+	printf( '<meta property="og:image:height" content="%d" />' . "\n", (int) $image['height'] );
+	printf( '<meta property="og:image:alt" content="%s" />' . "\n", esc_attr( $image['alt'] ) );
+	printf( '<meta name="twitter:card" content="summary_large_image" />' . "\n" );
+	printf( '<meta name="twitter:image" content="%s" />' . "\n", esc_url( $image['url'] ) );
+}
+add_action( 'wp_head', __NAMESPACE__ . '\fallback_share_tags', 5 );
+
+/**
+ * Theme icons, used only until a Site Icon is set in the Customizer.
+ *
+ * @return void
+ */
+function fallback_icons() {
+	if ( has_site_icon() ) {
+		return;
+	}
+
+	$base = get_template_directory_uri() . '/assets/images/';
+
+	printf( '<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url( $base . 'icon.svg' ) );
+	printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png" />' . "\n", esc_url( $base . 'favicon-32.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
+	printf( '<meta name="theme-color" content="#05080a" />' . "\n" );
+}
+add_action( 'wp_head', __NAMESPACE__ . '\fallback_icons', 6 );
