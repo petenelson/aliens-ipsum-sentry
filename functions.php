@@ -326,6 +326,30 @@ function yoast_share_image( $container ) {
 add_action( 'wpseo_add_opengraph_additional_images', __NAMESPACE__ . '\yoast_share_image' );
 
 /**
+ * Swaps Yoast's Open Graph image presenter for one that also prints
+ * og:image:alt, so the theme's share image alt text reaches the page.
+ *
+ * @param array $presenters Yoast presenter instances.
+ * @return array
+ */
+function yoast_image_alt_presenter( $presenters ) {
+	if ( ! is_array( $presenters ) || ! class_exists( '\Yoast\WP\SEO\Presenters\Open_Graph\Image_Presenter' ) ) {
+		return $presenters;
+	}
+
+	require_once __DIR__ . '/inc/class-yoast-image-presenter.php';
+
+	foreach ( $presenters as $i => $presenter ) {
+		if ( get_class( $presenter ) === 'Yoast\WP\SEO\Presenters\Open_Graph\Image_Presenter' ) {
+			$presenters[ $i ] = new Yoast_Image_Presenter();
+		}
+	}
+
+	return $presenters;
+}
+add_filter( 'wpseo_frontend_presenters', __NAMESPACE__ . '\yoast_image_alt_presenter' );
+
+/**
  * Basic share image tags when Yoast is not active.
  *
  * @return void
