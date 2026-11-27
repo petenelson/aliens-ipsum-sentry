@@ -106,6 +106,35 @@ function screen_head( $unit, $title ) {
 }
 
 /**
+ * Keeps the visitor's choices in the form after a generate.
+ *
+ * The plugin always prints value="5" for the paragraph count and always checks
+ * the start-with box, so the next submit would silently revert both. Only
+ * applies once the form has been submitted (a type is in the query string).
+ *
+ * @param string $form Form HTML.
+ * @return string
+ */
+function remember_choices( $form ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only GET form, used for display.
+	if ( ! isset( $_GET['type'] ) ) {
+		return $form;
+	}
+
+	if ( isset( $_GET['paras'] ) ) {
+		$paras = max( 1, min( 99, absint( wp_unslash( $_GET['paras'] ) ) ) );
+		$form  = preg_replace( '#(name="paras" value=")\d*(")#', '${1}' . $paras . '${2}', $form );
+	}
+
+	if ( empty( $_GET['start-with-lorem'] ) ) {
+		$form = preg_replace( '#(id="start-with-lorem"[^>]*?)\s+checked="checked"#', '$1', $form );
+	}
+	// phpcs:enable
+
+	return $form;
+}
+
+/**
  * Turns the generator form into a sentry control grid.
  *
  * Adds headings to the label-less rows, drops the trailing colons, and wraps
@@ -115,6 +144,8 @@ function screen_head( $unit, $title ) {
  * @return string
  */
 function form_chrome( $form ) {
+	$form = remember_choices( $form );
+
 	$form = preg_replace( '#(<td class="anyipsum-left-cell">[^<]*?):\s*(</td>)#', '$1$2', $form );
 
 	$form = preg_replace(
