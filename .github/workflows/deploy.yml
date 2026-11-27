@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Cheap checks so a typo fails here, before anything on the server changes.
       - name: Lint PHP and JSON
