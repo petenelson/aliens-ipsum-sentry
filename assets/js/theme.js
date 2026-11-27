@@ -147,11 +147,15 @@
 		} catch ( e ) {}
 	}
 
+	// Modelled on the film's tracker: a short low click on every sweep, then a
+	// 1945 Hz return beep per contact that swells in with a slight warble and
+	// gets louder and longer as the contact closes in.
 	function createTrackerAudio() {
 		var AudioCtx = window.AudioContext || window.webkitAudioContext;
+		var TONE = 1945;
 		var ctx = null;
 		var master = null;
-		var echoIn = null;
+		var noise = null;
 
 		function ensure() {
 			if ( ctx || ! AudioCtx ) {
@@ -159,50 +163,77 @@
 			}
 			ctx = new AudioCtx();
 			master = ctx.createGain();
-			master.gain.value = 0.35;
+			master.gain.value = 0.7;
 			master.connect( ctx.destination );
 
-			// Short filtered echo for the hollow, ringing tail.
-			echoIn = ctx.createGain();
-			var delay = ctx.createDelay( 1 );
-			var feedback = ctx.createGain();
-			var tone = ctx.createBiquadFilter();
-			delay.delayTime.value = 0.13;
-			feedback.gain.value = 0.32;
-			tone.type = 'lowpass';
-			tone.frequency.value = 2400;
-			echoIn.connect( delay );
-			delay.connect( tone );
-			tone.connect( feedback );
-			feedback.connect( delay );
-			tone.connect( master );
+			noise = ctx.createBuffer( 1, Math.round( ctx.sampleRate * 0.05 ), ctx.sampleRate );
+			var data = noise.getChannelData( 0 );
+			for ( var i = 0; i < data.length; i++ ) {
+				data[ i ] = Math.random() * 2 - 1;
+			}
 			return true;
 		}
 
-		function beep( freq, peak, length, echo ) {
-			if ( ! ctx || ctx.state !== 'running' ) {
-				return;
-			}
+		function running() {
+			return ctx && ctx.state === 'running';
+		}
+
+		function click() {
 			var now = ctx.currentTime;
+
+			var src = ctx.createBufferSource();
+			src.buffer = noise;
+			var band = ctx.createBiquadFilter();
+			band.type = 'bandpass';
+			band.frequency.value = 650;
+			band.Q.value = 0.8;
 			var env = ctx.createGain();
 			env.gain.setValueAtTime( 0.0001, now );
-			env.gain.exponentialRampToValueAtTime( peak, now + 0.006 );
+			env.gain.exponentialRampToValueAtTime( 0.9, now + 0.0015 );
+			env.gain.exponentialRampToValueAtTime( 0.0001, now + 0.018 );
+			src.connect( band );
+			band.connect( env );
+			env.connect( master );
+			src.start( now );
+			src.stop( now + 0.03 );
+
+			// A touch of body under the noise.
+			var thump = ctx.createOscillator();
+			var tg = ctx.createGain();
+			thump.frequency.setValueAtTime( 520, now );
+			thump.frequency.exponentialRampToValueAtTime( 300, now + 0.012 );
+			tg.gain.setValueAtTime( 0.35, now );
+			tg.gain.exponentialRampToValueAtTime( 0.0001, now + 0.012 );
+			thump.connect( tg );
+			tg.connect( master );
+			thump.start( now );
+			thump.stop( now + 0.02 );
+		}
+
+		function beep( closeness ) {
+			var now = ctx.currentTime;
+			var length = 0.04 + closeness * 0.08;
+			var attack = 0.02 + closeness * 0.02;
+			var peak = 0.03 + closeness * 0.07;
+
+			var env = ctx.createGain();
+			env.gain.setValueAtTime( 0.0001, now );
+			env.gain.exponentialRampToValueAtTime( peak, now + attack );
+			env.gain.setValueAtTime( peak, now + length - 0.025 );
 			env.gain.exponentialRampToValueAtTime( 0.0001, now + length );
 			env.connect( master );
-			if ( echo ) {
-				env.connect( echoIn );
-			}
 
-			[ [ freq, 1 ], [ freq * 2.01, 0.18 ] ].forEach( function ( partial ) {
+			// Main tone plus a quiet detuned copy; the beating gives the warble.
+			[ [ TONE, 1 ], [ TONE + 28 + Math.random() * 18, 0.35 ] ].forEach( function ( partial ) {
 				var osc = ctx.createOscillator();
 				var g = ctx.createGain();
 				osc.type = 'sine';
-				osc.frequency.setValueAtTime( partial[ 0 ], now );
+				osc.frequency.value = partial[ 0 ];
 				g.gain.value = partial[ 1 ];
 				osc.connect( g );
 				g.connect( env );
 				osc.start( now );
-				osc.stop( now + length + 0.05 );
+				osc.stop( now + length + 0.02 );
 			} );
 		}
 
@@ -214,19 +245,19 @@
 				return !! ctx;
 			},
 			disable: function () {
-				if ( ctx && ctx.state === 'running' ) {
+				if ( running() ) {
 					ctx.suspend();
 				}
 			},
-			// Outgoing ping: pitch rises as the nearest contact closes in.
-			ping: function ( nearest ) {
-				var closeness = Math.max( 0, Math.min( 1, 1 - nearest / 30 ) );
-				beep( 1050 + closeness * 550, 0.6, 0.42, true );
+			ping: function () {
+				if ( running() ) {
+					click();
+				}
 			},
-			// Return from a contact: softer and a little lower.
-			blip: function ( nearest ) {
-				var closeness = Math.max( 0, Math.min( 1, 1 - nearest / 30 ) );
-				beep( 760 + closeness * 380, 0.22, 0.12, false );
+			blip: function ( range ) {
+				if ( running() ) {
+					beep( Math.max( 0, Math.min( 1, 1 - range / 30 ) ) );
+				}
 			}
 		};
 	}
@@ -292,22 +323,23 @@
 
 		var CX = 160, CY = 212, R_MIN = 62, R_MAX = 182, PULSE_END = 215;
 		var MAX_RANGE = 30; // metres at the outer arc
-		var PERIOD = 1700;  // ms between pings
+		var PERIOD = 700;   // ms between pings, close to the film's click rate
 		var visible = true;
 		var lastPing = null;
 		var lastFrame = null;
 
-		function spawn( blip ) {
-			blip.range = 22 + Math.random() * 8;
+		// Contacts move as a loose pack, spaced about 9 m apart so their
+		// returns land at separate moments between clicks.
+		function spawn( blip, range ) {
+			blip.range = range;
 			blip.angle = 25 + Math.random() * 130;
-			blip.speed = 0.9 + Math.random() * 1.4; // metres per ping
 			blip.glow = 0;
 			blip.lit = false;
 		}
 
-		var blips = Array.prototype.map.call( blipEls, function ( el ) {
+		var blips = Array.prototype.map.call( blipEls, function ( el, i ) {
 			var b = { el: el };
-			spawn( b );
+			spawn( b, 9 + i * 9 + Math.random() * 2 );
 			return b;
 		} );
 
@@ -337,22 +369,25 @@
 			if ( cxEl && Math.random() < 0.35 ) {
 				cxEl.textContent = 'CX. ' + pad( 40 + Math.floor( Math.random() * 30 ), 2 ) + '/' + pad( 20 + Math.floor( Math.random() * 15 ), 2 ) + '.' + pad( Math.floor( Math.random() * 10 ), 2 );
 			}
-			return nearest;
 		}
 
 		function ping() {
+			var step = 0.45 + Math.random() * 0.35; // metres per ping
 			blips.forEach( function ( b ) {
-				b.range -= b.speed;
+				b.range -= step + ( Math.random() - 0.5 ) * 0.1;
 				b.lit = false;
 				b.angle += ( Math.random() - 0.5 ) * 6;
+			} );
+			blips.forEach( function ( b ) {
 				if ( b.range < 1.5 ) {
-					spawn( b );
+					var farthest = Math.max.apply( null, blips.map( function ( o ) { return o.range; } ) );
+					spawn( b, Math.max( 20, Math.min( 30, farthest + 9 ) ) );
 				}
 				place( b );
 			} );
-			var nearest = updateBand();
+			updateBand();
 			if ( soundOn ) {
-				audio.ping( nearest );
+				audio.ping();
 			}
 		}
 
@@ -375,8 +410,9 @@
 				ping();
 			}
 
-			// Pulse covers the dome in the first 65% of the cycle.
-			var p = Math.min( 1, t / 0.65 );
+			// Pulse covers the dome over most of the cycle, so contact returns
+			// land at different points between clicks.
+			var p = Math.min( 1, t / 0.92 );
 			var r = R_MIN + ( PULSE_END - R_MIN ) * p;
 			var fade = p >= 1 ? 0 : 1 - p * 0.55;
 			pulse.setAttribute( 'r', r.toFixed( 1 ) );
@@ -394,7 +430,7 @@
 						audio.blip( b.range );
 					}
 				}
-				b.glow = Math.max( 0, b.glow - dt / 1500 );
+				b.glow = Math.max( 0, b.glow - dt / 1000 );
 				b.el.setAttribute( 'opacity', ( b.glow * b.glow ).toFixed( 3 ) );
 			} );
 
