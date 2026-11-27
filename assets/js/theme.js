@@ -9,6 +9,39 @@
 
 	var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
+	/* ---- Readout counters ---------------------------------------------- */
+
+	// Count each [data-ai-count] readout from its start value to its final value
+	// while the paragraphs print in. Integers keep three digits like the sentry.
+	function runCounters( monitor, paragraphCount ) {
+		var duration = 200 + paragraphCount * 160 + 550;
+
+		monitor.querySelectorAll( '[data-ai-count]' ).forEach( function ( el ) {
+			var target = parseFloat( el.getAttribute( 'data-ai-count' ) ) || 0;
+			var from = parseFloat( el.getAttribute( 'data-ai-from' ) || '0' );
+			var decimals = parseInt( el.getAttribute( 'data-ai-decimals' ) || '0', 10 );
+			var start = null;
+
+			function format( n ) {
+				return decimals ? n.toFixed( decimals ) : String( Math.round( n ) ).padStart( 3, '0' );
+			}
+
+			function frame( now ) {
+				if ( start === null ) {
+					start = now;
+				}
+				var t = Math.min( 1, ( now - start ) / duration );
+				el.textContent = format( from + ( target - from ) * t );
+				if ( t < 1 ) {
+					requestAnimationFrame( frame );
+				}
+			}
+
+			el.textContent = format( from );
+			requestAnimationFrame( frame );
+		} );
+	}
+
 	/* ---- Monitor -------------------------------------------------------- */
 
 	document.querySelectorAll( '.ai-monitor' ).forEach( function ( monitor ) {
@@ -25,6 +58,7 @@
 				p.style.setProperty( '--ai-i', i );
 			} );
 			monitor.classList.add( 'is-printing' );
+			runCounters( monitor, output.querySelectorAll( 'p' ).length );
 		}
 
 		// Bring the results into view after a submit, but only when they are below the fold.

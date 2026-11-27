@@ -2,10 +2,10 @@
 /**
  * Aliens Ipsum theme functions.
  *
- * @package AliensIpsum
+ * @package AliensIpsumSentry
  */
 
-namespace AliensIpsum\Theme;
+namespace AliensIpsum\Sentry;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -44,14 +44,14 @@ function enqueue_assets() {
 	$uri = get_template_directory_uri();
 
 	wp_enqueue_style(
-		'aliens-ipsum',
+		'aliens-ipsum-sentry',
 		$uri . '/assets/css/theme.css',
 		array(),
 		VERSION . '.' . filemtime( $dir . '/assets/css/theme.css' )
 	);
 
 	wp_enqueue_script(
-		'aliens-ipsum',
+		'aliens-ipsum-sentry',
 		$uri . '/assets/js/theme.js',
 		array(),
 		VERSION . '.' . filemtime( $dir . '/assets/js/theme.js' ),
@@ -89,51 +89,129 @@ function wrap_generator( $output, $tag ) {
 add_filter( 'do_shortcode_tag', __NAMESPACE__ . '\wrap_generator', 10, 2 );
 
 /**
- * Adds a panel heading above the generator form.
+ * Sentry-style screen header: unit badges either side of a two-line title.
+ *
+ * @param string $unit  Unit letter shown in the circled badges.
+ * @param string $title Second title line.
+ * @return string
+ */
+function screen_head( $unit, $title ) {
+	$badge = sprintf( '<span class="ai-badge" aria-hidden="true">%s</span>', esc_html( $unit ) );
+
+	return sprintf(
+		'<div class="ai-screen__head">%1$s<div class="ai-screen__title"><span class="ai-screen__model">UA 571-L</span><span class="ai-screen__name">%2$s</span></div>%1$s</div>',
+		$badge,
+		esc_html( $title )
+	);
+}
+
+/**
+ * Turns the generator form into a sentry control grid.
+ *
+ * Adds headings to the label-less rows, drops the trailing colons, and wraps
+ * the form in the screen frame.
  *
  * @param string $form Form HTML.
  * @return string
  */
 function form_chrome( $form ) {
-	$heading = sprintf(
-		'<div class="ai-panel__head"><span class="ai-panel__led" aria-hidden="true"></span><span class="ai-panel__label">%s</span><span class="ai-panel__id" aria-hidden="true">M-56A2 / CTRL</span></div>',
-		esc_html__( 'Generator controls', 'aliens-ipsum' )
+	$form = preg_replace( '#(<td class="anyipsum-left-cell">[^<]*?):\s*(</td>)#', '$1$2', $form );
+
+	$form = preg_replace(
+		'#(<tr class="anyipsum-start-with">\s*<td class="anyipsum-left-cell">)\s*(</td>)#',
+		'$1' . esc_html__( 'Opener', 'aliens-ipsum-sentry' ) . '$2',
+		$form
 	);
 
-	return '<div class="ai-panel">' . $heading . $form . '</div>';
+	$form = preg_replace(
+		'#(<tr class="anyipsum-submit">\s*<td class="anyipsum-left-cell">)\s*(</td>)#',
+		'$1' . esc_html__( 'Fire control', 'aliens-ipsum-sentry' ) . '$2',
+		$form
+	);
+
+	return '<div class="ai-panel"><div class="ai-screen">'
+		. screen_head( 'A', __( 'Remote Ipsum Weapon System', 'aliens-ipsum-sentry' ) )
+		. $form
+		. '</div></div>';
 }
 add_filter( 'anyipsum-form', __NAMESPACE__ . '\form_chrome' );
 
 /**
- * Puts the generated paragraphs inside a CRT monitor with copy buttons.
+ * Puts the generated paragraphs on a sentry firing monitor with gauges.
+ *
+ * Rounds remaining starts from a 500-round drum and drops one per word.
+ * Time at 100% is the reading time at 250 words per minute.
  *
  * @param string $output     Output HTML from the plugin.
  * @param array  $paragraphs Generated paragraphs.
  * @return string
  */
 function output_chrome( $output, $paragraphs ) {
-	$count = is_array( $paragraphs ) ? count( $paragraphs ) : 0;
+	$paragraphs = is_array( $paragraphs ) ? $paragraphs : array();
+	$count      = count( $paragraphs );
+	$words      = str_word_count( wp_strip_all_tags( implode( ' ', $paragraphs ) ) );
+	$drum       = 500;
+	$remaining  = max( 0, $drum - $words );
+	$seconds    = $words / 250 * 60;
+	$temp       = min( 1, $words / $drum );
+	$range      = min( 1, $count / 20 );
 
 	$label = sprintf(
 		/* translators: %d: number of paragraphs generated. */
-		_n( '%d paragraph received', '%d paragraphs received', $count, 'aliens-ipsum' ),
+		_n( '%d paragraph received', '%d paragraphs received', $count, 'aliens-ipsum-sentry' ),
 		$count
+	);
+
+	$summary = sprintf(
+		/* translators: 1: word count, 2: reading time in seconds. */
+		__( '%1$d words, about %2$d seconds to read.', 'aliens-ipsum-sentry' ),
+		$words,
+		(int) round( $seconds )
 	);
 
 	ob_start();
 	?>
-	<section class="ai-monitor" aria-label="<?php esc_attr_e( 'Generated filler text', 'aliens-ipsum' ); ?>">
-		<header class="ai-monitor__head">
-			<span class="ai-monitor__status"><span class="ai-panel__led ai-panel__led--on" aria-hidden="true"></span><?php echo esc_html( $label ); ?></span>
-			<span class="ai-monitor__actions">
-				<button type="button" class="ai-btn ai-btn--ghost" data-ai-copy="text"><?php esc_html_e( 'Copy text', 'aliens-ipsum' ); ?></button>
-				<button type="button" class="ai-btn ai-btn--ghost" data-ai-copy="html"><?php esc_html_e( 'Copy HTML', 'aliens-ipsum' ); ?></button>
-			</span>
-		</header>
-		<div class="ai-monitor__screen">
-			<?php echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and filtered by the Any Ipsum plugin. ?>
+	<section class="ai-monitor" aria-label="<?php esc_attr_e( 'Generated filler text', 'aliens-ipsum-sentry' ); ?>">
+		<div class="ai-screen ai-screen--fire">
+			<?php echo screen_head( 'B', __( 'Remote Ipsum Weapon System', 'aliens-ipsum-sentry' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in screen_head(). ?>
+			<div class="ai-monitor__head">
+				<span class="ai-monitor__status"><?php echo esc_html( $label ); ?></span>
+				<button type="button" class="ai-cell-btn" data-ai-copy="text"><?php esc_html_e( 'Copy text', 'aliens-ipsum-sentry' ); ?></button>
+				<button type="button" class="ai-cell-btn" data-ai-copy="html"><?php esc_html_e( 'Copy HTML', 'aliens-ipsum-sentry' ); ?></button>
+			</div>
+			<div class="ai-monitor__body">
+				<div class="ai-monitor__screen">
+					<?php echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and filtered by the Any Ipsum plugin. ?>
+				</div>
+				<aside class="ai-gauges" aria-label="<?php esc_attr_e( 'Readouts', 'aliens-ipsum-sentry' ); ?>">
+					<p class="screen-reader-text"><?php echo esc_html( $summary ); ?></p>
+					<div class="ai-readout" aria-hidden="true">
+						<span class="ai-readout__label"><?php esc_html_e( 'Rounds remaining', 'aliens-ipsum-sentry' ); ?></span>
+						<span class="ai-readout__value">
+							<span class="ai-readout__arrow">&#9654;</span>
+							<span class="ai-readout__box<?php echo 0 === $remaining ? ' is-empty' : ''; ?>" data-ai-count="<?php echo esc_attr( $remaining ); ?>" data-ai-from="<?php echo esc_attr( $drum ); ?>"><?php echo esc_html( str_pad( (string) $remaining, 3, '0', STR_PAD_LEFT ) ); ?></span>
+						</span>
+					</div>
+					<div class="ai-readout" aria-hidden="true">
+						<span class="ai-readout__label"><?php esc_html_e( 'Time at 100%', 'aliens-ipsum-sentry' ); ?> <small>(secs)</small></span>
+						<span class="ai-readout__value">
+							<span class="ai-readout__box" data-ai-count="<?php echo esc_attr( number_format( $seconds, 2, '.', '' ) ); ?>" data-ai-decimals="2"><?php echo esc_html( number_format( $seconds, 2, '.', '' ) ); ?></span>
+						</span>
+					</div>
+					<div class="ai-bars" aria-hidden="true">
+						<div class="ai-bar" style="--ai-fill: <?php echo esc_attr( round( $temp, 3 ) ); ?>">
+							<span class="ai-bar__label"><?php esc_html_e( 'Temp', 'aliens-ipsum-sentry' ); ?></span>
+							<span class="ai-bar__track"><span class="ai-bar__fill"></span></span>
+						</div>
+						<div class="ai-bar" style="--ai-fill: <?php echo esc_attr( round( $range, 3 ) ); ?>">
+							<span class="ai-bar__label">R(M)</span>
+							<span class="ai-bar__track"><span class="ai-bar__fill"></span></span>
+						</div>
+					</div>
+				</aside>
+			</div>
+			<p class="ai-monitor__toast" role="status" aria-live="polite"></p>
 		</div>
-		<p class="ai-monitor__toast" role="status" aria-live="polite"></p>
 	</section>
 	<?php
 	return ob_get_clean();

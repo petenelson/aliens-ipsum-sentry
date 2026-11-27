@@ -13,29 +13,127 @@
 			"defaultGradients": false,
 			"defaultDuotone": false,
 			"palette": [
-				{ "slug": "void", "name": "Void", "color": "#05080a" },
-				{ "slug": "hull", "name": "Hull", "color": "#0c1216" },
-				{ "slug": "panel", "name": "Panel", "color": "#131b20" },
-				{ "slug": "seam", "name": "Seam", "color": "#25343c" },
-				{ "slug": "steel", "name": "Steel", "color": "#7f8f96" },
-				{ "slug": "fog", "name": "Fog", "color": "#c8d3d7" },
-				{ "slug": "phosphor", "name": "Phosphor", "color": "#5dff8f" },
-				{ "slug": "phosphor-dim", "name": "Phosphor Dim", "color": "#1f6b3c" },
-				{ "slug": "cryo", "name": "Cryo Blue", "color": "#6cc4ff" },
-				{ "slug": "hazard", "name": "Hazard Yellow", "color": "#f3c22b" },
-				{ "slug": "alarm", "name": "Alarm", "color": "#ff5533" }
+				{
+					"slug": "void",
+					"name": "Void",
+					"color": "#05080a"
+				},
+				{
+					"slug": "hull",
+					"name": "Hull",
+					"color": "#0c1216"
+				},
+				{
+					"slug": "panel",
+					"name": "Panel",
+					"color": "#131b20"
+				},
+				{
+					"slug": "seam",
+					"name": "Seam",
+					"color": "#25343c"
+				},
+				{
+					"slug": "steel",
+					"name": "Steel",
+					"color": "#7f8f96"
+				},
+				{
+					"slug": "fog",
+					"name": "Fog",
+					"color": "#c8d3d7"
+				},
+				{
+					"slug": "phosphor",
+					"name": "Phosphor",
+					"color": "#5dff8f"
+				},
+				{
+					"slug": "phosphor-dim",
+					"name": "Phosphor Dim",
+					"color": "#1f6b3c"
+				},
+				{
+					"slug": "cryo",
+					"name": "Cryo Blue",
+					"color": "#6cc4ff"
+				},
+				{
+					"slug": "hazard",
+					"name": "Hazard Yellow",
+					"color": "#f3c22b"
+				},
+				{
+					"slug": "alarm",
+					"name": "Alarm",
+					"color": "#ff5533"
+				},
+				{
+					"slug": "sentry",
+					"name": "Sentry Yellow",
+					"color": "#e2d62b"
+				},
+				{
+					"slug": "sentry-dim",
+					"name": "Sentry Dim",
+					"color": "#6b6514"
+				},
+				{
+					"slug": "sentry-screen",
+					"name": "Sentry Screen",
+					"color": "#0d0c05"
+				}
 			]
 		},
 		"typography": {
 			"defaultFontSizes": false,
 			"fluid": true,
 			"fontSizes": [
-				{ "slug": "x-small", "name": "Extra small", "size": "0.75rem", "fluid": false },
-				{ "slug": "small", "name": "Small", "size": "0.875rem", "fluid": false },
-				{ "slug": "medium", "name": "Medium", "size": "1.0625rem", "fluid": false },
-				{ "slug": "large", "name": "Large", "size": "1.375rem", "fluid": { "min": "1.2rem", "max": "1.375rem" } },
-				{ "slug": "x-large", "name": "Extra large", "size": "2rem", "fluid": { "min": "1.5rem", "max": "2rem" } },
-				{ "slug": "xx-large", "name": "Huge", "size": "3.25rem", "fluid": { "min": "2.1rem", "max": "3.25rem" } }
+				{
+					"slug": "x-small",
+					"name": "Extra small",
+					"size": "0.75rem",
+					"fluid": false
+				},
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Medium",
+					"size": "1.0625rem",
+					"fluid": false
+				},
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.375rem",
+					"fluid": {
+						"min": "1.2rem",
+						"max": "1.375rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "2rem",
+					"fluid": {
+						"min": "1.5rem",
+						"max": "2rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Huge",
+					"size": "3.25rem",
+					"fluid": {
+						"min": "2.1rem",
+						"max": "3.25rem"
+					}
+				}
 			],
 			"fontFamilies": [
 				{
@@ -43,9 +141,33 @@
 					"name": "Chakra Petch",
 					"fontFamily": "\"Chakra Petch\", \"Segoe UI\", system-ui, sans-serif",
 					"fontFace": [
-						{ "fontFamily": "Chakra Petch", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/chakra-petch-400.woff2" ] },
-						{ "fontFamily": "Chakra Petch", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/chakra-petch-600.woff2" ] },
-						{ "fontFamily": "Chakra Petch", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/chakra-petch-700.woff2" ] }
+						{
+							"fontFamily": "Chakra Petch",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/chakra-petch-400.woff2"
+							]
+						},
+						{
+							"fontFamily": "Chakra Petch",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/chakra-petch-600.woff2"
+							]
+						},
+						{
+							"fontFamily": "Chakra Petch",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/chakra-petch-700.woff2"
+							]
+						}
 					]
 				},
 				{
@@ -53,7 +175,15 @@
 					"name": "Michroma",
 					"fontFamily": "Michroma, \"Eurostile\", \"Arial Black\", sans-serif",
 					"fontFace": [
-						{ "fontFamily": "Michroma", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/michroma.woff2" ] }
+						{
+							"fontFamily": "Michroma",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/michroma.woff2"
+							]
+						}
 					]
 				},
 				{
@@ -61,7 +191,15 @@
 					"name": "Big Shoulders Stencil",
 					"fontFamily": "\"Big Shoulders Stencil Text\", Impact, sans-serif",
 					"fontFace": [
-						{ "fontFamily": "Big Shoulders Stencil Text", "fontWeight": "100 900", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/big-shoulders-stencil-text.woff2" ] }
+						{
+							"fontFamily": "Big Shoulders Stencil Text",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/big-shoulders-stencil-text.woff2"
+							]
+						}
 					]
 				},
 				{
@@ -69,20 +207,90 @@
 					"name": "Share Tech Mono",
 					"fontFamily": "\"Share Tech Mono\", ui-monospace, \"Courier New\", monospace",
 					"fontFace": [
-						{ "fontFamily": "Share Tech Mono", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/share-tech-mono.woff2" ] }
+						{
+							"fontFamily": "Share Tech Mono",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/share-tech-mono.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "raster",
+					"name": "Tiny5",
+					"fontFamily": "Tiny5, \"Share Tech Mono\", monospace",
+					"fontFace": [
+						{
+							"fontFamily": "Tiny5",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/tiny5.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "readout",
+					"name": "VT323",
+					"fontFamily": "VT323, \"Share Tech Mono\", monospace",
+					"fontFace": [
+						{
+							"fontFamily": "VT323",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/vt323.woff2"
+							]
+						}
 					]
 				}
 			]
 		},
 		"spacing": {
-			"units": [ "px", "rem", "%", "vw", "vh" ],
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vw",
+				"vh"
+			],
 			"spacingSizes": [
-				{ "slug": "20", "name": "2X-Small", "size": "0.5rem" },
-				{ "slug": "30", "name": "X-Small", "size": "0.75rem" },
-				{ "slug": "40", "name": "Small", "size": "1rem" },
-				{ "slug": "50", "name": "Medium", "size": "clamp(1.25rem, 2.5vw, 1.75rem)" },
-				{ "slug": "60", "name": "Large", "size": "clamp(1.75rem, 4vw, 2.75rem)" },
-				{ "slug": "70", "name": "X-Large", "size": "clamp(2.5rem, 6vw, 4.5rem)" }
+				{
+					"slug": "20",
+					"name": "2X-Small",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "X-Small",
+					"size": "0.75rem"
+				},
+				{
+					"slug": "40",
+					"name": "Small",
+					"size": "1rem"
+				},
+				{
+					"slug": "50",
+					"name": "Medium",
+					"size": "clamp(1.25rem, 2.5vw, 1.75rem)"
+				},
+				{
+					"slug": "60",
+					"name": "Large",
+					"size": "clamp(1.75rem, 4vw, 2.75rem)"
+				},
+				{
+					"slug": "70",
+					"name": "X-Large",
+					"size": "clamp(2.5rem, 6vw, 4.5rem)"
+				}
 			]
 		}
 	},
@@ -105,12 +313,24 @@
 		},
 		"elements": {
 			"link": {
-				"color": { "text": "var(--wp--preset--color--cryo)" },
-				":hover": { "color": { "text": "var(--wp--preset--color--hazard)" } },
-				":focus": { "color": { "text": "var(--wp--preset--color--hazard)" } }
+				"color": {
+					"text": "var(--wp--preset--color--cryo)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--hazard)"
+					}
+				},
+				":focus": {
+					"color": {
+						"text": "var(--wp--preset--color--hazard)"
+					}
+				}
 			},
 			"heading": {
-				"color": { "text": "#eef4f6" },
+				"color": {
+					"text": "#eef4f6"
+				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--stencil)",
 					"fontWeight": "800",
@@ -119,15 +339,30 @@
 					"letterSpacing": "0.02em"
 				}
 			},
-			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--xx-large)" } },
-			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
-			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--large)" } },
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xx-large)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--large)"
+				}
+			},
 			"button": {
 				"color": {
 					"background": "var(--wp--preset--color--hazard)",
 					"text": "var(--wp--preset--color--void)"
 				},
-				"border": { "radius": "2px", "width": "0" },
+				"border": {
+					"radius": "2px",
+					"width": "0"
+				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--stencil)",
 					"fontWeight": "800",
@@ -135,30 +370,73 @@
 					"textTransform": "uppercase",
 					"letterSpacing": "0.08em"
 				},
-				":hover": { "color": { "background": "#ffd84f", "text": "var(--wp--preset--color--void)" } }
+				":hover": {
+					"color": {
+						"background": "#ffd84f",
+						"text": "var(--wp--preset--color--void)"
+					}
+				}
 			},
 			"caption": {
-				"color": { "text": "var(--wp--preset--color--steel)" },
-				"typography": { "fontFamily": "var(--wp--preset--font-family--terminal)", "fontSize": "var(--wp--preset--font-size--small)" }
+				"color": {
+					"text": "var(--wp--preset--color--steel)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--terminal)",
+					"fontSize": "var(--wp--preset--font-size--small)"
+				}
 			}
 		},
 		"blocks": {
 			"core/code": {
-				"color": { "background": "var(--wp--preset--color--hull)", "text": "var(--wp--preset--color--phosphor)" },
-				"typography": { "fontFamily": "var(--wp--preset--font-family--terminal)" },
-				"border": { "color": "var(--wp--preset--color--seam)", "width": "1px", "style": "solid" },
-				"spacing": { "padding": { "top": "1rem", "right": "1.25rem", "bottom": "1rem", "left": "1.25rem" } }
+				"color": {
+					"background": "var(--wp--preset--color--hull)",
+					"text": "var(--wp--preset--color--phosphor)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--terminal)"
+				},
+				"border": {
+					"color": "var(--wp--preset--color--seam)",
+					"width": "1px",
+					"style": "solid"
+				},
+				"spacing": {
+					"padding": {
+						"top": "1rem",
+						"right": "1.25rem",
+						"bottom": "1rem",
+						"left": "1.25rem"
+					}
+				}
 			},
 			"core/quote": {
-				"border": { "left": { "color": "var(--wp--preset--color--hazard)", "width": "4px", "style": "solid" } },
-				"spacing": { "padding": { "left": "1.25rem" } },
-				"typography": { "fontFamily": "var(--wp--preset--font-family--terminal)", "fontSize": "var(--wp--preset--font-size--large)" }
+				"border": {
+					"left": {
+						"color": "var(--wp--preset--color--hazard)",
+						"width": "4px",
+						"style": "solid"
+					}
+				},
+				"spacing": {
+					"padding": {
+						"left": "1.25rem"
+					}
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--terminal)",
+					"fontSize": "var(--wp--preset--font-size--large)"
+				}
 			},
 			"core/separator": {
-				"color": { "text": "var(--wp--preset--color--seam)" }
+				"color": {
+					"text": "var(--wp--preset--color--seam)"
+				}
 			},
 			"core/site-title": {
-				"typography": { "fontFamily": "var(--wp--preset--font-family--wordmark)" }
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--wordmark)"
+				}
 			},
 			"core/navigation": {
 				"typography": {
@@ -169,19 +447,42 @@
 				}
 			},
 			"core/post-title": {
-				"typography": { "fontFamily": "var(--wp--preset--font-family--stencil)" }
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--stencil)"
+				}
 			},
 			"core/post-date": {
-				"color": { "text": "var(--wp--preset--color--steel)" },
-				"typography": { "fontFamily": "var(--wp--preset--font-family--terminal)", "fontSize": "var(--wp--preset--font-size--small)", "textTransform": "uppercase", "letterSpacing": "0.1em" }
+				"color": {
+					"text": "var(--wp--preset--color--steel)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--terminal)",
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.1em"
+				}
 			}
 		}
 	},
 	"templateParts": [
-		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
 	],
 	"customTemplates": [
-		{ "name": "page-generator", "title": "Generator", "postTypes": [ "page" ] }
+		{
+			"name": "page-generator",
+			"title": "Generator",
+			"postTypes": [
+				"page"
+			]
+		}
 	]
 }

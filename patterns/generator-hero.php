@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Generator hero
- * Slug: aliens-ipsum/generator-hero
+ * Slug: aliens-ipsum-sentry/generator-hero
  * Categories: banner
  * Description: Headline, short pitch, and an animated motion tracker. Sits above the [anyipsum-form] shortcode.
  * Inserter: true
@@ -12,13 +12,13 @@
 	<!-- wp:group {"className":"ai-hero__copy","layout":{"type":"default"}} -->
 	<div class="wp-block-group ai-hero__copy">
 		<!-- wp:paragraph {"className":"ai-kicker"} -->
-		<p class="ai-kicker"><?php esc_html_e( 'Filler text generator', 'aliens-ipsum' ); ?></p>
+		<p class="ai-kicker"><?php esc_html_e( 'Filler text generator', 'aliens-ipsum-sentry' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:heading {"level":1,"className":"ai-hero__title"} -->
-		<h1 class="wp-block-heading ai-hero__title"><?php echo wp_kses_post( __( 'Lorem ipsum,<br>Colonial Marine style.', 'aliens-ipsum' ) ); ?></h1>
+		<h1 class="wp-block-heading ai-hero__title"><?php echo wp_kses_post( __( 'Lorem ipsum,<br>Colonial Marine style.', 'aliens-ipsum-sentry' ) ); ?></h1>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph {"className":"ai-hero__lede"} -->
-		<p class="ai-hero__lede"><?php esc_html_e( 'Placeholder copy drawn from the finest dialogue ever recorded on LV&#8209;426. Pick how many paragraphs you need, then let it rip.', 'aliens-ipsum' ); ?></p>
+		<p class="ai-hero__lede"><?php esc_html_e( 'Placeholder copy drawn from the finest dialogue ever recorded on LV&#8209;426. Pick how many paragraphs you need, then let it rip.', 'aliens-ipsum-sentry' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
