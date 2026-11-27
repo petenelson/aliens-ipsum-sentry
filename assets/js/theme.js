@@ -127,6 +127,110 @@
 		} );
 	} );
 
+	/* ---- Tracker sound ---------------------------------------------------- */
+
+	// Synthesised with Web Audio, no sound files. Browsers only allow audio
+	// after a user gesture, so the context is created on the first click.
+	var SOUND_KEY = 'aliensIpsumTrackerSound';
+
+	function readSoundPref() {
+		try {
+			return window.localStorage.getItem( SOUND_KEY ) === 'on';
+		} catch ( e ) {
+			return false;
+		}
+	}
+
+	function writeSoundPref( on ) {
+		try {
+			window.localStorage.setItem( SOUND_KEY, on ? 'on' : 'off' );
+		} catch ( e ) {}
+	}
+
+	function createTrackerAudio() {
+		var AudioCtx = window.AudioContext || window.webkitAudioContext;
+		var ctx = null;
+		var master = null;
+		var echoIn = null;
+
+		function ensure() {
+			if ( ctx || ! AudioCtx ) {
+				return !! ctx;
+			}
+			ctx = new AudioCtx();
+			master = ctx.createGain();
+			master.gain.value = 0.35;
+			master.connect( ctx.destination );
+
+			// Short filtered echo for the hollow, ringing tail.
+			echoIn = ctx.createGain();
+			var delay = ctx.createDelay( 1 );
+			var feedback = ctx.createGain();
+			var tone = ctx.createBiquadFilter();
+			delay.delayTime.value = 0.13;
+			feedback.gain.value = 0.32;
+			tone.type = 'lowpass';
+			tone.frequency.value = 2400;
+			echoIn.connect( delay );
+			delay.connect( tone );
+			tone.connect( feedback );
+			feedback.connect( delay );
+			tone.connect( master );
+			return true;
+		}
+
+		function beep( freq, peak, length, echo ) {
+			if ( ! ctx || ctx.state !== 'running' ) {
+				return;
+			}
+			var now = ctx.currentTime;
+			var env = ctx.createGain();
+			env.gain.setValueAtTime( 0.0001, now );
+			env.gain.exponentialRampToValueAtTime( peak, now + 0.006 );
+			env.gain.exponentialRampToValueAtTime( 0.0001, now + length );
+			env.connect( master );
+			if ( echo ) {
+				env.connect( echoIn );
+			}
+
+			[ [ freq, 1 ], [ freq * 2.01, 0.18 ] ].forEach( function ( partial ) {
+				var osc = ctx.createOscillator();
+				var g = ctx.createGain();
+				osc.type = 'sine';
+				osc.frequency.setValueAtTime( partial[ 0 ], now );
+				g.gain.value = partial[ 1 ];
+				osc.connect( g );
+				g.connect( env );
+				osc.start( now );
+				osc.stop( now + length + 0.05 );
+			} );
+		}
+
+		return {
+			enable: function () {
+				if ( ensure() && ctx.state === 'suspended' ) {
+					ctx.resume();
+				}
+				return !! ctx;
+			},
+			disable: function () {
+				if ( ctx && ctx.state === 'running' ) {
+					ctx.suspend();
+				}
+			},
+			// Outgoing ping: pitch rises as the nearest contact closes in.
+			ping: function ( nearest ) {
+				var closeness = Math.max( 0, Math.min( 1, 1 - nearest / 30 ) );
+				beep( 1050 + closeness * 550, 0.6, 0.42, true );
+			},
+			// Return from a contact: softer and a little lower.
+			blip: function ( nearest ) {
+				var closeness = Math.max( 0, Math.min( 1, 1 - nearest / 30 ) );
+				beep( 760 + closeness * 380, 0.22, 0.12, false );
+			}
+		};
+	}
+
 	/* ---- Motion tracker -------------------------------------------------- */
 
 	// A ping pulse sweeps out from the operator. Each contact lights up as the
@@ -144,6 +248,46 @@
 
 		if ( reduceMotion || ! svg || ! pulse || ! blipEls.length ) {
 			return;
+		}
+
+		var soundBtn = tracker.querySelector( '.ai-tracker__sound' );
+		var audio = createTrackerAudio();
+		var soundOn = false;
+
+		function setSound( on ) {
+			soundOn = on && audio.enable();
+			if ( ! soundOn ) {
+				audio.disable();
+			}
+			if ( soundBtn ) {
+				soundBtn.setAttribute( 'aria-pressed', soundOn ? 'true' : 'false' );
+			}
+		}
+
+		if ( soundBtn && ( window.AudioContext || window.webkitAudioContext ) ) {
+			soundBtn.hidden = false;
+			soundBtn.addEventListener( 'click', function () {
+				var next = ! soundOn;
+				setSound( next );
+				writeSoundPref( next );
+			} );
+
+			// Remembered as on: show it on, start audio at the first gesture.
+			if ( readSoundPref() ) {
+				soundBtn.setAttribute( 'aria-pressed', 'true' );
+				var resume = function ( event ) {
+					document.removeEventListener( 'pointerdown', resume, true );
+					document.removeEventListener( 'keydown', resume, true );
+					if ( event.target.closest && event.target.closest( '.ai-tracker__sound' ) ) {
+						return; // The toggle's own click handler decides.
+					}
+					if ( soundBtn.getAttribute( 'aria-pressed' ) === 'true' ) {
+						setSound( true );
+					}
+				};
+				document.addEventListener( 'pointerdown', resume, true );
+				document.addEventListener( 'keydown', resume, true );
+			}
 		}
 
 		var CX = 160, CY = 212, R_MIN = 62, R_MAX = 182, PULSE_END = 215;
@@ -193,6 +337,7 @@
 			if ( cxEl && Math.random() < 0.35 ) {
 				cxEl.textContent = 'CX. ' + pad( 40 + Math.floor( Math.random() * 30 ), 2 ) + '/' + pad( 20 + Math.floor( Math.random() * 15 ), 2 ) + '.' + pad( Math.floor( Math.random() * 10 ), 2 );
 			}
+			return nearest;
 		}
 
 		function ping() {
@@ -205,7 +350,10 @@
 				}
 				place( b );
 			} );
-			updateBand();
+			var nearest = updateBand();
+			if ( soundOn ) {
+				audio.ping( nearest );
+			}
 		}
 
 		function frame( now ) {
@@ -242,6 +390,9 @@
 				if ( ! b.lit && r >= radiusFor( b.range ) ) {
 					b.lit = true;
 					b.glow = 1;
+					if ( soundOn ) {
+						audio.blip( b.range );
+					}
 				}
 				b.glow = Math.max( 0, b.glow - dt / 1500 );
 				b.el.setAttribute( 'opacity', ( b.glow * b.glow ).toFixed( 3 ) );

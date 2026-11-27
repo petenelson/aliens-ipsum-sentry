@@ -23,8 +23,8 @@
 	</div>
 	<!-- /wp:group -->
 	<!-- wp:html -->
-	<figure class="ai-tracker" aria-hidden="true">
-		<div class="ai-tracker__screen">
+	<figure class="ai-tracker">
+		<div class="ai-tracker__screen" aria-hidden="true">
 			<svg viewBox="0 0 320 222" class="ai-tracker__svg">
 				<defs>
 					<radialGradient id="aiTrackerBg" cx="50%" cy="96%" r="95%">
@@ -69,6 +69,14 @@
 				<span class="ai-tracker__code" data-ai-tracker-cx>CX. 56/28.04</span>
 			</figcaption>
 		</div>
+		<button type="button" class="ai-tracker__sound" aria-pressed="false" hidden>
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+				<path class="ai-tracker__waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				<path class="ai-tracker__mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+			</svg>
+			<span class="screen-reader-text"><?php esc_html_e( 'Motion tracker sound', 'aliens-ipsum-sentry' ); ?></span>
+		</button>
 	</figure>
 	<!-- /wp:html -->
 </div>
