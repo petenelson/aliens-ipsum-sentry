@@ -24,32 +24,51 @@
 	<!-- /wp:group -->
 	<!-- wp:html -->
 	<figure class="ai-tracker" aria-hidden="true">
-		<svg viewBox="0 0 200 200" class="ai-tracker__svg">
-			<defs>
-				<radialGradient id="aiTrackerGlow" cx="50%" cy="100%" r="100%">
-					<stop offset="0" stop-color="#5dff8f" stop-opacity=".18"/>
-					<stop offset="1" stop-color="#5dff8f" stop-opacity="0"/>
-				</radialGradient>
-				<clipPath id="aiFan"><path d="M100 190 L8 40 A170 170 0 0 1 192 40 Z"/></clipPath>
-			</defs>
-			<g clip-path="url(#aiFan)">
-				<rect width="200" height="200" fill="url(#aiTrackerGlow)"/>
-				<g class="ai-tracker__rings" fill="none" stroke="#5dff8f" stroke-opacity=".35">
-					<circle cx="100" cy="190" r="45"/><circle cx="100" cy="190" r="90"/><circle cx="100" cy="190" r="135"/>
+		<div class="ai-tracker__screen">
+			<svg viewBox="0 0 320 222" class="ai-tracker__svg">
+				<defs>
+					<radialGradient id="aiTrackerBg" cx="50%" cy="96%" r="95%">
+						<stop offset="0" stop-color="#0b2a44"/>
+						<stop offset=".6" stop-color="#04121f"/>
+						<stop offset="1" stop-color="#01060b"/>
+					</radialGradient>
+					<filter id="aiTrackerGlow" x="-20%" y="-20%" width="140%" height="140%">
+						<feGaussianBlur stdDeviation="2.4" result="b"/>
+						<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+					</filter>
+					<filter id="aiTrackerBloom" x="-300%" y="-300%" width="700%" height="700%">
+						<feGaussianBlur in="SourceGraphic" stdDeviation="9" result="wide"/>
+						<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near"/>
+						<feMerge><feMergeNode in="wide"/><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+					</filter>
+					<clipPath id="aiTrackerDome"><rect x="0" y="0" width="320" height="212"/></clipPath>
+				</defs>
+				<rect width="320" height="222" fill="url(#aiTrackerBg)"/>
+				<g clip-path="url(#aiTrackerDome)">
+					<g class="ai-tracker__grid" fill="none" stroke="#5fd4ff" stroke-linecap="round" filter="url(#aiTrackerGlow)">
+						<path d="M341.0 193.0 A182 182 0 0 0 -21.0 193.0" stroke-width="2.6"/>
+						<path d="M326.3 176.7 A170 170 0 0 0 -6.3 176.7" stroke-width="5" stroke-dasharray="1.6 10" stroke-opacity=".75"/>
+						<path d="M215.1 123.8 A104 104 0 0 0 104.9 123.8" stroke-width="2"/>
+						<g stroke-width="1.6"><line x1="208.8" y1="120.2" x2="212.1" y2="114.0"/><line x1="202.3" y1="117.0" x2="203.9" y2="113.3"/><line x1="195.6" y1="114.3" x2="196.9" y2="110.5"/><line x1="188.7" y1="112.0" x2="190.6" y2="105.3"/><line x1="181.6" y1="110.3" x2="182.5" y2="106.4"/><line x1="174.5" y1="109.0" x2="175.0" y2="105.1"/><line x1="167.3" y1="108.3" x2="167.7" y2="101.3"/><line x1="160.0" y1="108.0" x2="160.0" y2="104.0"/><line x1="152.7" y1="108.3" x2="152.5" y2="104.3"/><line x1="145.5" y1="109.0" x2="144.6" y2="102.1"/><line x1="138.4" y1="110.3" x2="137.5" y2="106.4"/><line x1="131.3" y1="112.0" x2="130.2" y2="108.2"/><line x1="124.4" y1="114.3" x2="122.0" y2="107.7"/><line x1="117.7" y1="117.0" x2="116.1" y2="113.3"/><line x1="111.2" y1="120.2" x2="109.3" y2="116.6"/></g>
+						<path d="M222.0 212.0 A62 62 0 0 0 98.0 212.0" stroke-width="3"/>
+						<g stroke-width="1.8" stroke-opacity=".9"><line x1="92.4" y1="181.9" x2="-11.0" y2="149.8"/><line x1="118.6" y1="150.7" x2="71.8" y2="52.8"/><line x1="151.0" y1="138.6" x2="128.4" y2="32.8"/><line x1="190.1" y1="144.4" x2="245.4" y2="51.3"/><line x1="224.1" y1="175.0" x2="309.1" y2="107.6"/></g>
+						<g fill="#5fd4ff" stroke="none"><circle cx="92.4" cy="181.9" r="3.6"/><circle cx="118.6" cy="150.7" r="3.6"/><circle cx="151.0" cy="138.6" r="3.6"/><circle cx="190.1" cy="144.4" r="3.6"/><circle cx="224.1" cy="175.0" r="3.6"/></g>
+					</g>
+					<circle class="ai-tracker__wake" cx="160" cy="212" r="56" fill="none" stroke="#5fd4ff" stroke-width="16" opacity="0"/>
+					<circle class="ai-tracker__pulse" cx="160" cy="212" r="62" fill="none" stroke="#a6ecff" stroke-width="3.5" opacity="0" filter="url(#aiTrackerGlow)"/>
+					<g class="ai-tracker__blips" fill="#b8f0ff" filter="url(#aiTrackerBloom)">
+						<circle class="ai-blip" cx="67.7" cy="93.8" r="9" opacity=".85"/>
+						<circle class="ai-blip" cx="269.1" cy="95.0" r="9" opacity=".7"/>
+						<circle class="ai-blip" cx="142.8" cy="47.9" r="9" opacity=".5"/>
+					</g>
 				</g>
-				<g stroke="#5dff8f" stroke-opacity=".25">
-					<line x1="100" y1="190" x2="100" y2="10"/><line x1="100" y1="190" x2="25" y2="40"/><line x1="100" y1="190" x2="175" y2="40"/>
-				</g>
-				<circle class="ai-tracker__pulse" cx="100" cy="190" r="10" fill="none" stroke="#5dff8f" stroke-width="2"/>
-				<g class="ai-tracker__blips" fill="#c8ffd8">
-					<circle class="ai-blip ai-blip--1" cx="70" cy="70" r="4.5"/>
-					<circle class="ai-blip ai-blip--2" cx="128" cy="96" r="4"/>
-					<circle class="ai-blip ai-blip--3" cx="112" cy="52" r="3.5"/>
-				</g>
-			</g>
-			<path d="M100 190 L8 40 A170 170 0 0 1 192 40 Z" fill="none" stroke="#5dff8f" stroke-opacity=".6" stroke-width="1.5"/>
-		</svg>
-		<figcaption class="ai-tracker__readout"><span class="ai-tracker__range">17</span><span class="ai-tracker__unit">m</span></figcaption>
+			</svg>
+			<figcaption class="ai-tracker__bar">
+				<span class="ai-tracker__code" data-ai-tracker-fems>FE.M.S. 0.044.60</span>
+				<span class="ai-tracker__range"><span class="ai-tracker__m" data-ai-tracker-m>24</span><span class="ai-tracker__cm" data-ai-tracker-cm>50</span><span class="ai-tracker__unit">m</span></span>
+				<span class="ai-tracker__code" data-ai-tracker-cx>CX. 56/28.04</span>
+			</figcaption>
+		</div>
 	</figure>
 	<!-- /wp:html -->
 </div>
